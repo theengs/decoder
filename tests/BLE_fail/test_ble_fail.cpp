@@ -25,11 +25,17 @@ TheengsDecoder::BLE_ID_NUM test_svcdata_id_num[]{
 const char* test_mfgdata[][3] = {
     {"Inkbird TH1", "sps", "660a03150110805908"},
     {"SHOULD FAIL", "fail", "270201508094c014"},
+    // UT363 BT with non-hex characters in its ASCII digits: must not abort
+    {"SHOULD FAIL", "UT363 BT", "aabb1005372020zz2e35384d2f533430800475"},
+    // Oras with non-hex characters in its serial: the other properties still decode
+    {"Oras bad serial", "Smart Faucet", "3101004800zz6865656e67734142430020202020"},
 };
 
 TheengsDecoder::BLE_ID_NUM test_mfgdata_id_num[]{
     TheengsDecoder::BLE_ID_NUM::IBSTHBP01B,
     TheengsDecoder::BLE_ID_NUM::UNKNOWN_MODEL,
+    TheengsDecoder::BLE_ID_NUM::UNKNOWN_MODEL,
+    TheengsDecoder::BLE_ID_NUM::ORAS,
 };
 
 // uuid test input [test name] [uuid] [data source] [data]
