@@ -21,6 +21,7 @@
 
 #include "decoder.h"
 
+#include <cctype>
 #include <climits>
 #include <string>
 
@@ -1064,12 +1065,20 @@ int TheengsDecoder::decodeBLEJson(JsonObject& jsondata) {
             }
             std::string value(src + decoder[2].as<int>(), decoder[3].as<int>());
             std::string ascii = "";
+            bool valid_hex = true;
 
             for (size_t i = 0; i < value.length(); i += 2) {
               std::string part = value.substr(i, 2);
-              char ch = stoul(part, nullptr, 16);
+              // reject non-hex pairs (stoul would throw and abort the program)
+              if (!isxdigit((unsigned char)part[0]) || (part.length() > 1 && !isxdigit((unsigned char)part[1]))) {
+                valid_hex = false;
+                break;
+              }
 
-              ascii += ch;
+              ascii += (char)strtoul(part.c_str(), nullptr, 16);
+            }
+            if (!valid_hex) {
+              continue;
             }
 
             // DEBUG_PRINT("PROP: %s\n", prop.as<JsonObject>();
