@@ -38,7 +38,7 @@ void* Theengs_NewDecoder() {
 }
 
 void Theengs_DestroyDecoder(void* decoder) {
-  AsDecoder(decoder)->~TheengsDecoder();
+  delete AsDecoder(decoder);
 }
 
 const char* Theengs_DecodeBLE(void* decoder, const char* json_data) {
